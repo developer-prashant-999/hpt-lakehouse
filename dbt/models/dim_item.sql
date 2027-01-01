@@ -1,4 +1,5 @@
 {{ config(materialized='table') }}
+{# its dimension table for items #}
 select distinct
     item_key,
     description,
