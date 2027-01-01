@@ -9,4 +9,4 @@ select distinct
     modifiers,
     drug_size,
     drug_unit
-from {{ ref('stg_prices') }}
+from {{ ref('stg_price') }}
