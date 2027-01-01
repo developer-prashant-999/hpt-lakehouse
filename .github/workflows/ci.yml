@@ -1,0 +1,25 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dbt
+        run: pip install dbt-core==1.12.8 dbt-databricks==1.13.2
+      - name: Check pipeline code
+        run: python -m compileall -q src/pipeline
+      - name: Check dbt project
+        working-directory: dbt
+        env:
+          DBT_DATABRICKS_HOST: dummy
+          DATABRICKS_HTTP_PATH: dummy
+          DATABRICKS_TOKEN: dummy
+        run: dbt parse --profiles-dir .
