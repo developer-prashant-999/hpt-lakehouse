@@ -1,0 +1,4 @@
+name: hpt
+version: "1.0.0"
+profile: hpt
+model-paths: ["models"]

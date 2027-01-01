@@ -1,0 +1,14 @@
+version: 2
+sources:
+  - name: silver
+    database: "{{ target.database }}"
+    schema: silver
+    tables:
+      - name: standard_charge
+
+models:
+  - name: stg_prices
+    description: One row per distinct price
+    columns:
+      - name: price_key
+        data_tests: [unique, not_null]

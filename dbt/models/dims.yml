@@ -1,0 +1,14 @@
+version: 2
+models:
+  - name: dim_hospital
+    columns:
+      - name: hospital_slug
+        data_tests: [unique, not_null]
+  - name: dim_payer
+    columns:
+      - name: payer_key
+        data_tests: [unique, not_null]
+  - name: dim_item
+    columns:
+      - name: item_key
+        data_tests: [unique, not_null]

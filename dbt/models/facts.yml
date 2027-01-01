@@ -1,0 +1,25 @@
+version: 2
+models:
+  - name: fct_prices
+    description: One row per distinct price for one item, payer and plan at one hospital
+    columns:
+      - name: price_key
+        data_tests: [unique, not_null]
+      - name: item_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_item')
+                field: item_key
+      - name: payer_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_payer')
+                field: payer_key
+      - name: hospital_slug
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_hospital')
+                field: hospital_slug
