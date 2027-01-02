@@ -2,7 +2,7 @@ import re
 from pyspark import pipelines as dp
 from pyspark.sql import functions as F
 
-CATALOG = "hpt_dev"
+CATALOG = spark.conf.get("hpt.catalog", "hpt_dev")
 LANDING = f"/Volumes/{CATALOG}/landing"
 
 def clean(c):   # "standard_charge|gross" -> "standard_charge_gross"

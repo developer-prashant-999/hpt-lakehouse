@@ -1,0 +1,54 @@
+bundle:
+  name: hpt_lakehouse
+
+targets:
+  prod:
+    mode: production
+    default: true
+    workspace:
+      host: https://dbc-e37ec1b0-5255.cloud.databricks.com
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}
+    run_as:
+      user_name: prashantmdr000@gmail.com
+    permissions:
+      - user_name: prashantmdr000@gmail.com
+        level: CAN_MANAGE
+
+resources:
+  pipelines:
+    hpt_pipeline:
+      name: hpt_pipeline_prod
+      catalog: hpt_prod
+      schema: silver
+      serverless: true
+      root_path: ./src/pipeline
+      libraries:
+        - glob:
+            include: ./src/pipeline/**
+      configuration:
+        hpt.catalog: hpt_prod
+
+  jobs:
+    hpt_daily:
+      name: hpt_daily_prod
+      tasks:
+        - task_key: refresh_pipeline
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.hpt_pipeline.id}
+        - task_key: dbt_build
+          depends_on:
+            - task_key: refresh_pipeline
+          environment_key: dbt
+          dbt_task:
+            project_directory: ./dbt
+            commands:
+              - dbt build
+            warehouse_id: 33a62a5c47be7159
+            catalog: hpt_prod
+            schema: gold
+      environments:
+        - environment_key: dbt
+          spec:
+            environment_version: "3"
+            dependencies:
+              - dbt-databricks==1.13.2

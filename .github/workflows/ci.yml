@@ -23,3 +23,15 @@ jobs:
           DATABRICKS_HTTP_PATH: dummy
           DATABRICKS_TOKEN: dummy
         run: dbt parse --profiles-dir .
+
+  deploy:
+    needs: check
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: databricks/setup-cli@main
+      - name: Deploy to production
+        run: databricks bundle deploy
+        env:
+          DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
